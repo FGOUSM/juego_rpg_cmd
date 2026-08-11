@@ -30,9 +30,6 @@ class Jugador: #Se construye la clase del juegador con atributos básicos, con m
         print(f"DINERO:        {self.dinero}")
         print(f"INVENTARIO:    {self.inventario}")
 
-        return ""
-
-
 
                 
 
