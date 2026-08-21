@@ -1,7 +1,6 @@
 from Jugador import Jugador
 from mapa import Mapa
 
-
 #Aquí es donde iniciamos el juego completamente.
 
 
@@ -13,21 +12,30 @@ while True:
     print("3. Salir del juego")
     opcion = int(input("opcion: "))
 
+    #Si no tiene una partida guardada, le generamos una
+
     if opcion == 1:
+        jugador_nuevo = Jugador()
+        jugador_nuevo.asignar_nombre()
+        print("\n\nBienvenido a tu nuevo hogar viajero, este es el mapa de tu nueva aventura.")
+        mapita = Mapa()
+        mapita.mapa_novato()
+
         while True:
-            jugador_nuevo = Jugador()
-            jugador_nuevo.asignar_nombre()
-            print("Bienvenido a tu nuevo hogar viajero, este es el mapa de tu nueva aventura.")
-            mapita = Mapa()
-            mapita.mapa_novato()
 
-            entrada_praderas = input("Entrar a las praderas (si/no): ").lower()
+            print("Opciones:\n")
+            print("1. Entrar a Praderas\n")
+            print("2. Guardar juego")
+            print("3. Salir")
 
-            if entrada_praderas != "si" or entrada_praderas != "no":
-                print("opción incorrecta. Escriba 'Si' o 'No' para "¿)
+            opcion = input("opcion: ").lower()
 
-            elif entrada_praderas = "si":
-                
+            if opcion == "1":
+                print("opcion incorrecta. Escriba 'Si' o 'No' para ")
+
+            elif opcion == "2":
+                jugador_nuevo.guardadoJugador()
+                                    
 
 
 

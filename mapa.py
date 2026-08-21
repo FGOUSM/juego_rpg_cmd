@@ -43,11 +43,4 @@ class Mapa:
                                  [ <(°V°)> ] (Tú)
        
         """
-
-        #Lo que está en el centro de color naranja es el personaje con carita sonriente
-
-#Testeo rápido para ver el mapa visualmente
-
-mapa_testeo = Mapa()
-
-mapa_testeo.muestra_mapa()
+        print(mapa_juego) #Lo que está en el centro de color naranja es el personaje con carita sonriente

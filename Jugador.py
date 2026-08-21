@@ -30,6 +30,45 @@ class Jugador: #Se construye la clase del juegador con atributos básicos, con m
         print(f"DINERO:        {self.dinero}")
         print(f"INVENTARIO:    {self.inventario}")
 
+    def guardadoJugador(self): #Guarda los datos del jugador 
+
+        import csv, os
+        
+        encabezados_guardado = [
+        "NOMBRE",
+        "VIDA",
+        "FUERZA",
+        "RESISTENCIA",
+        "EXPERIENCIA",
+        "NIVEL",
+        "HABILIDADES",
+        "DINERO",
+        "INVENTARIO",
+                    ]
+
+        archivo_existe = os.path.exists(r"C:\Users\felip\OneDrive\Desktop\proyectos\rpg_secuencial\guardado.csv")
+
+        if archivo_existe == False:
+            with open("guardado.csv", mode="w", newline="", encoding="utf-8") as f:
+                writer = csv.writer(f, delimiter=";")
+                            
+                # Escribe el encabezado solo si el archivo es nuevo
+                writer.writerow(encabezados_guardado)
+        elif archivo_existe == True:
+            with open("guardado.csv", mode="w", newline="", encoding="utf-8") as f:
+                escribir = csv.writer(f, delimiter=";")
+                escribir.writerow(
+                  [self.nombre, 
+                    self.vida, 
+                    self.fuerza, 
+                    self.resistencia,
+                    self.experiencia,
+                    self.nivel,
+                    self.habilidades,
+                    self.habilidades,
+                    self.dinero,
+                    self.inventario])
+
 
                 
 
