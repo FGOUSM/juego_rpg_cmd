@@ -68,6 +68,7 @@ class Jugador: #Se construye la clase del juegador con atributos básicos, con m
                     self.habilidades,
                     self.dinero,
                     self.inventario])
+                writer.writerow(encabezados_guardado)
 
 
                 

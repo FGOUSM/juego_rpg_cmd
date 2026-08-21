@@ -1,6 +1,6 @@
 from Jugador import Jugador
 import random as r
-from 
+
 
 class Enemigo:
     def __init__(self, nombre , vida, fuerza , resistencia, experiencia, nivel, habilidades, dinero):

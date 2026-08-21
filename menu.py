@@ -35,6 +35,10 @@ while True:
 
             elif opcion == "2":
                 jugador_nuevo.guardadoJugador()
+
+            elif opcion == "3":
+                print("Gracias por jugar, hasta la proxima!")
+                break
                                     
 
 
