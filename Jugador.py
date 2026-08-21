@@ -57,6 +57,7 @@ class Jugador: #Se construye la clase del juegador con atributos básicos, con m
         elif archivo_existe == True:
             with open("guardado.csv", mode="w", newline="", encoding="utf-8") as f:
                 escribir = csv.writer(f, delimiter=";")
+                escribir.writerow(encabezados_guardado)
                 escribir.writerow(
                   [self.nombre, 
                     self.vida, 
@@ -68,7 +69,7 @@ class Jugador: #Se construye la clase del juegador con atributos básicos, con m
                     self.habilidades,
                     self.dinero,
                     self.inventario])
-                writer.writerow(encabezados_guardado)
+                
 
 
                 
