@@ -46,31 +46,51 @@ class Jugador: #Se construye la clase del juegador con atributos básicos, con m
         "INVENTARIO",
                     ]
 
-        archivo_existe = os.path.exists(r"C:\Users\felip\OneDrive\Desktop\proyectos\rpg_secuencial\guardado.csv") #Se usará temporalmente una dirección estatica solo para motivos de prueba.
+        archivo_existe = os.path.exists(r"./guardado.csv")
 
         if archivo_existe == False:
             with open("guardado.csv", mode="w", newline="", encoding="utf-8") as f:
                 writer = csv.writer(f, delimiter=";")
-                            
-                # Escribe el encabezado solo si el archivo es nuevo
+                        
+                # Escribe el encabezado solo si el archivo es nuevo               
                 writer.writerow(encabezados_guardado)
-        elif archivo_existe == True:
-            with open("guardado.csv", mode="w", newline="", encoding="utf-8") as f:
-                escribir = csv.writer(f, delimiter=";")
-                escribir.writerow(encabezados_guardado)
-                escribir.writerow(
-                  [self.nombre, 
-                    self.vida, 
-                    self.fuerza, 
-                    self.resistencia,
-                    self.experiencia,
-                    self.nivel,
-                    self.habilidades,
-                    self.habilidades,
-                    self.dinero,
-                    self.inventario])
-                
+               
+            if archivo_existe == True:
+                with open("guardado.csv", mode="w", newline="", encoding="utf-8") as f:
+                    escribir = csv.writer(f, delimiter=";")
+                    escribir.writerow(encabezados_guardado)
+                    escribir.writerow(
+                        [self.nombre, 
+                        self.vida, 
+                        self.fuerza, 
+                        self.resistencia,
+                        self.experiencia,
+                        self.nivel,
+                        self.habilidades,
+                        self.habilidades,
+                        self.dinero,
+                        self.inventario])
 
+    def cargarJugador(self, nombre): #Carga los datos del jugador desde el archivo guardado
 
-                
+        import csv, os
 
+        archivo_existe = os.path.exists(r"./guardado.csv")
+
+        if archivo_existe == True:
+            with open("guardado.csv", mode="r", newline="", encoding="utf-8") as f:
+                reader = csv.reader(f, delimeter=";")
+                for row in reader:
+                    self.nombre = row[0]
+                    self.vida = row[1]
+                    self.fuerza = row[2]
+                    self.resistencia = row[3]
+                    self.experiencia = row[4]
+                    self.nivel = row[5]
+                    self.habilidades = row[6]
+                    self.dinero = row[7]
+                    self.inventario = row[8]
+
+        else:
+            print("no se pudo")
+        
