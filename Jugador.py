@@ -46,7 +46,7 @@ class Jugador: #Se construye la clase del juegador con atributos básicos, con m
         "INVENTARIO",
                     ]
 
-        archivo_existe = os.path.exists(r"C:\Users\felip\OneDrive\Desktop\proyectos\rpg_secuencial\guardado.csv")
+        archivo_existe = os.path.exists(r"C:\Users\felip\OneDrive\Desktop\proyectos\rpg_secuencial\guardado.csv") #Se usará temporalmente una dirección estatica solo para motivos de prueba.
 
         if archivo_existe == False:
             with open("guardado.csv", mode="w", newline="", encoding="utf-8") as f:

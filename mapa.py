@@ -1,5 +1,10 @@
 class Mapa:
     #Muestra el mapa al usuario para fines visuales
+
+    def __init__(self):
+        pass
+
+
     def muestra_mapa(self):
         
         mapa_juego = r"""
