@@ -5,6 +5,9 @@ import random as r
 
 for i in range(0,9):
 
-    print(int(5*1.5**i), "FACTOR: ", i)
-    print(int(100*1.2**i), "FACTOR: ", i)
-    print(int(r.randint(5,10)+(5*i)))
+    print("vida jugador",int(100*1.2**i),"nivel",i)
+    print("vida s",int(r.randint(11,15)+(5*i)))
+    print("Fuerza jugador",int(5*1.5**i),"nivel",i)
+    print("fuerza s",int(r.randint(5,10)+(5*i)))
+    print("resistencia jugador",int(10*1.3**i),"nivel",i)
+    print("resistencia s",int(0+(5*i)))

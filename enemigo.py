@@ -19,13 +19,13 @@ class Enemigo:
             self.nombre = r.choices(nombres_posibles, weights=probabilidades, k=1)[0]
 
             if self.nombre == "Slime de pradera":
-                self.vida = r.randint(11,15)+(2*jugador.nivel)
+                self.vida = r.randint(11,15)+(5*jugador.nivel)
                 self.fuerza = r.randint(5,10)+(5*jugador.nivel)
-                self.resistencia = 0+(2*jugador.nivel)
+                self.resistencia = 0+(5*jugador.nivel)
                 self.experiencia =r.randint(2,4)+(2*jugador.nivel)
-                self.dinero = r.randint(1,5)+(2*jugador.nivel)
+                self.dinero = r.randint(1,5)+(1*jugador.nivel)
             elif self.nombre == "Lobo Salvaje":
-                self.vida = r.randint(16,23)+(2*jugador.nivel)
+                self.vida = r.randint(16,23)+(4*jugador.nivel)
                 self.fuerza = r.randint(5,10)+(2*jugador.nivel)
                 self.resistencia = 2+(2*jugador.nivel)
                 self.experiencia =r.randint(6,8)+(2*jugador.nivel)
@@ -41,7 +41,7 @@ class Enemigo:
                 self.fuerza = r.randint(5,10)+(2*jugador.nivel)
                 self.resistencia = 6+(2*jugador.nivel)
                 self.experiencia =r.randint(3,5)+(2*jugador.nivel)
-                self.dinero = (1,5)+(2*jugador.nivel)
+                self.dinero = r.randint(1,5)+(2*jugador.nivel)
             elif self.nombre == "Duende Asaltante":
                 self.vida = r.randint(44,59)+(2*jugador.nivel)
                 self.fuerza = r.randint(20,35)+(2*jugador.nivel)

@@ -46,17 +46,17 @@ class Jugador: #Se construye la clase del juegador con atributos básicos, con m
         "INVENTARIO",
                     ]
 
-        archivo_existe = os.path.exists(r"./guardado.csv")
+        archivo_existe = os.path.exists(r"./datos/guardado.csv")
 
         if archivo_existe == False:
-            with open("guardado.csv", mode="w", newline="", encoding="utf-8") as f:
+            with open("./datos/guardado.csv", mode="w", newline="", encoding="utf-8") as f:
                 writer = csv.writer(f, delimiter=";")
                         
                 # Escribe el encabezado solo si el archivo es nuevo               
                 writer.writerow(encabezados_guardado)
                
             if archivo_existe == True:
-                with open("guardado.csv", mode="w", newline="", encoding="utf-8") as f:
+                with open("./datos/guardado.csv", mode="w", newline="", encoding="utf-8") as f:
                     escribir = csv.writer(f, delimiter=";")
                     escribir.writerow(encabezados_guardado)
                     escribir.writerow(
@@ -75,10 +75,10 @@ class Jugador: #Se construye la clase del juegador con atributos básicos, con m
 
         import csv, os
 
-        archivo_existe = os.path.exists(r"./guardado.csv")
+        archivo_existe = os.path.exists(r"./datos/guardado.csv")
 
         if archivo_existe == True:
-            with open("guardado.csv", mode="r", newline="", encoding="utf-8") as f:
+            with open("./datos/guardado.csv", mode="r", newline="", encoding="utf-8") as f:
                 reader = csv.reader(f, delimeter=";")
                 for row in reader:
                     self.nombre = row[0]
