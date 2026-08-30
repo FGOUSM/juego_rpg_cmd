@@ -32,32 +32,47 @@ class Jugador: #Se construye la clase del juegador con atributos básicos, con m
 
     def guardadoJugador(self): #Guarda los datos del jugador 
 
-        import csv, os
+        import csv, os #Importamos librerias para el guardado de datos
         
-        encabezados_guardado = [
+        encabezados_guardado = [ 
         "NOMBRE",
         "VIDA",
         "FUERZA",
-        "RESISTENCIA",
+        "RESISTENCIA",         #Necesarios para identificar los atributos del jugador en la lectura del archivo csv
         "EXPERIENCIA",
         "NIVEL",
         "HABILIDADES",
         "DINERO",
         "INVENTARIO",
-                    ]
+                    ] 
 
-        archivo_existe = os.path.exists(r"./datos/guardado.csv")
+        archivo_existe = os.path.exists(r"./datos/guardado.csv") #Retorna True o False en base a la existencia del archivo
 
         if archivo_existe == False:
             with open("./datos/guardado.csv", mode="w", newline="", encoding="utf-8") as f:
-                writer = csv.writer(f, delimiter=";")
+                escribir = csv.writer(f, delimiter=";")
                         
-                # Escribe el encabezado solo si el archivo es nuevo               
-                writer.writerow(encabezados_guardado)
-               
+                '''Debido a que el modo escritura "W" siempre sobreescribira el archivo incontables veces, de volverá a integrar el
+                encabezado en cada guardado del archivo por motivos lógicos'''       
+                escribir.writerow(encabezados_guardado)
+                escribir.writerow(
+                                [self.nombre, 
+                                self.vida, 
+                                self.fuerza, 
+                                self.resistencia,
+                                self.experiencia,
+                                self.nivel,
+                                self.habilidades,
+                                self.habilidades,
+                                self.dinero,
+                                self.inventario])
             if archivo_existe == True:
                 with open("./datos/guardado.csv", mode="w", newline="", encoding="utf-8") as f:
                     escribir = csv.writer(f, delimiter=";")
+
+                    '''Debido a que el modo escritura "W" siempre sobreescribira el archivo incontables veces, de volverá a integrar el
+                    encabezado en cada guardado del archivo por motivos lógicos'''
+
                     escribir.writerow(encabezados_guardado)
                     escribir.writerow(
                         [self.nombre, 
@@ -75,12 +90,11 @@ class Jugador: #Se construye la clase del juegador con atributos básicos, con m
 
         import csv, os
 
-        archivo_existe = os.path.exists(r"./datos/guardado.csv")
-
+        archivo_existe = os.path.exists(r"./datos/guardado.csv") #Buscamos el archivo en la carpeta de datos y comprobamos su existencia
         if archivo_existe == True:
             with open("./datos/guardado.csv", mode="r", newline="", encoding="utf-8") as f:
                 reader = csv.reader(f, delimeter=";")
-                for row in reader:
+                for row in reader: #Obtenemos los datos de cada columna
                     self.nombre = row[0]
                     self.vida = row[1]
                     self.fuerza = row[2]
@@ -90,7 +104,6 @@ class Jugador: #Se construye la clase del juegador con atributos básicos, con m
                     self.habilidades = row[6]
                     self.dinero = row[7]
                     self.inventario = row[8]
-
         else:
             print("no se pudo")
         

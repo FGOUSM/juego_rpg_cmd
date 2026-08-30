@@ -1,5 +1,6 @@
 class Mapa:
-    #Muestra el mapa al usuario para fines visuales
+    '''Comentario unico: La clase mapa solo tiene como objetivo mostrarle las secciones que el jugador tiene desbloqueadas 
+    a medida que este va subiendo de nivel. Es por esto que no se explicará más a detalle esta clase (:>) '''
 
     def __init__(self):
         pass
@@ -32,7 +33,7 @@ class Mapa:
 
         print(mapa_juego)
 
-    def mapa_novato(self):
+    def mapa_novato(self): #Muestra este mapa solo hasta que el jugador deje de ser nivel 4
         mapa_juego = r"""
                                ,v,  /\  ,v,
                                /|||\/||\/|||\
@@ -44,8 +45,59 @@ class Mapa:
                                      |
                                      
                                 (    1    )
-                                    
-                                 [ <(°V°)> ] (Tú)
-       
+                                            
+                                 [ <(°V°)> ] 
         """
         print(mapa_juego) #Lo que está en el centro de color naranja es el personaje con carita sonriente
+
+    def mapa_medio(self):
+        mapa_juego = r"""
+                        ,v,  /\  ,v,
+                        /|||\/||\/|||\
+                        (   PRADERAS   )
+                        `''''''''''''`
+                                ^
+                                |
+                                |
+                                |
+                                
+                            (    1    )
+                                                                 _  _   _
+                            [ <(°V°)> ]   (    2    )           | || | | |  ~ ~ ~
+                                                                | || |_| | ~~~~~~~ 
+                                                                ( DESIERTO DEL CAOS)
+                                                                \____________________/
+                        """
+        print(mapa_juego)
+        
+    def mapa_dificil(self):
+        mapa_juego = r"""
+                                ,v,  /\  ,v,
+                                /|||\/||\/|||\
+                                (   PRADERAS   )
+                                `''''''''''''`
+                                        ^
+                                        |
+                                        |
+                                        |
+                                        
+                                   (    1    )
+                                                                              _  _   _
+                                    [ <(°V°)> ]   (    2    )   ====>        | || | | |  ~ ~ ~
+                                                                             | || |_| | ~~~~~~~ 
+                                  (     3     )                               
+                                        |                                    ( DESIERTO DEL CAOS)
+                                        |                                    \____________________/
+                                        |
+                                        |
+                                   
+                                    ~ ~ ~ ~ ~ ~ ~
+                                   ~~  (¥)  ~~~ ~
+                                  ~~~~~ ~~~ (¥) ~~
+                                  (   PANTANO    )
+                                   ~~ (¥) ~~~~~ ~~
+                                    ~ ~ ~ ~ ~ ~ ~
+    
+                                """
+
+        

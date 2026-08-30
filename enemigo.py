@@ -1,8 +1,9 @@
+# Se importan librerias, funciones o metodos a utilizar
 from Jugador import Jugador
 import random as r
 
 
-class Enemigo:
+class Enemigo: #Inicialización del constructor de Enemigo 
     def __init__(self, nombre = "", vida=0, fuerza =0, resistencia =0, experiencia = 0 , nivel = 0, habilidades = {}, dinero = 0):
       self.nombre = nombre
       self.vida = vida
@@ -13,10 +14,14 @@ class Enemigo:
       self.dinero = dinero
 
     def asignacion_por_nivel(self, jugador : Jugador): #Se construye el enemigo en base al nivel del jugador
-        
+
+            #Manejo de spawn con sistema de probabilidades
             nombres_posibles = ["Slime de pradera","Lobo Salvaje", "Jabalí Salvaje", "Espantapájaros Maldito", "Duende Asaltante"]
             probabilidades = [50, 25, 15, 7, 3]
             self.nombre = r.choices(nombres_posibles, weights=probabilidades, k=1)[0]
+
+            '''La estadística del enemigo se calcula directamente por el factor "Nivel del jugador", acompañada de un randint que servirá de base
+            para que el enemigo construya sus atributos'''
 
             if self.nombre == "Slime de pradera":
                 self.vida = r.randint(11,15)+(5*jugador.nivel)
@@ -49,5 +54,5 @@ class Enemigo:
                 self.experiencia =r.randint(3,5)+(2*jugador.nivel)
                 self.dinero = r.randint(0)+(2*jugador.nivel)
                   
-    def ataque(self,jugador: Jugador):
+    def ataque(self,jugador: Jugador): #Función de ataque, le hará daño al Jugador
         return (self.fuerza) - (self.fuerza*(jugador.resistencia/100))
