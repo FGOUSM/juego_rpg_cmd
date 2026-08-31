@@ -54,6 +54,7 @@ class Jugador: #Se construye la clase del juegador con atributos básicos, con m
                         
                 '''Debido a que el modo escritura "W" siempre sobreescribira el archivo incontables veces, de volverá a integrar el
                 encabezado en cada guardado del archivo por motivos lógicos'''       
+
                 escribir.writerow(encabezados_guardado)
                 escribir.writerow(
                                 [self.nombre, 
@@ -66,25 +67,24 @@ class Jugador: #Se construye la clase del juegador con atributos básicos, con m
                                 self.habilidades,
                                 self.dinero,
                                 self.inventario])
-            if archivo_existe == True:
-                with open("./datos/guardado.csv", mode="w", newline="", encoding="utf-8") as f:
-                    escribir = csv.writer(f, delimiter=";")
+        elif archivo_existe == True:
+            with open("./datos/guardado.csv", mode="w", newline="", encoding="utf-8") as f:
+                escribir = csv.writer(f, delimiter=";")
 
-                    '''Debido a que el modo escritura "W" siempre sobreescribira el archivo incontables veces, de volverá a integrar el
-                    encabezado en cada guardado del archivo por motivos lógicos'''
+                '''Debido a que el modo escritura "W" siempre sobreescribira el archivo incontables veces, de volverá a integrar el
+                encabezado en cada guardado del archivo por motivos lógicos'''
 
-                    escribir.writerow(encabezados_guardado)
-                    escribir.writerow(
-                        [self.nombre, 
-                        self.vida, 
-                        self.fuerza, 
-                        self.resistencia,
-                        self.experiencia,
-                        self.nivel,
-                        self.habilidades,
-                        self.habilidades,
-                        self.dinero,
-                        self.inventario])
+                escribir.writerow(encabezados_guardado)
+                escribir.writerow(
+                    [self.nombre, 
+                    self.vida, 
+                    self.fuerza, 
+                    self.resistencia,
+                    self.experiencia,
+                    self.nivel,
+                    self.habilidades,
+                    self.dinero,
+                    self.inventario])
 
     def cargarJugador(self, nombre): #Carga los datos del jugador desde el archivo guardado
 
