@@ -6,8 +6,7 @@ class Mapa:
         pass
 
 
-    def muestra_mapa(self):
-        
+    def muestra_mapa(self): #Muestra el mapa al inicio del juego        
         mapa_juego = r"""
                                 ,v,  /\  ,v,
                                 /|||\/||\/|||\
@@ -50,7 +49,7 @@ class Mapa:
         """
         print(mapa_juego) #Lo que está en el centro de color naranja es el personaje con carita sonriente
 
-    def mapa_medio(self):
+    def mapa_medio(self): #Muestra el mapa cuando el jugador está entre el nivel 5 y 8
         mapa_juego = r"""
                         ,v,  /\  ,v,
                         /|||\/||\/|||\
@@ -70,7 +69,7 @@ class Mapa:
                         """
         print(mapa_juego)
         
-    def mapa_dificil(self):
+    def mapa_dificil(self): #Muestra el mapa cuando el jugador está entre el nivel 9 y 12
         mapa_juego = r"""
                                 ,v,  /\  ,v,
                                 /|||\/||\/|||\
@@ -100,4 +99,65 @@ class Mapa:
     
                                 """
 
+        print(mapa_juego)
+    def mapa_experto(self): #Muestra el mapa cuando el juegador está entre el nivel 13 y 16
+        mapa_juego = r"""
+                                    ,v,  /\  ,v,
+                                    /|||\/||\/|||\
+                                   (   PRADERAS   )
+                                    `''''''''''''`
+                                          ^
+                                          |
+                                          |
+                                          |
+                                       (  1  )  
+
+       /^\    /\/\                                                    _  _   _
+      /   \  /    \    <==== (  4  )  [ <(°V°)> ]  (  2  ) ====>     | || | | |  ~ ~ ~
+    /  /   ()   \  \                                                 | || |_| | ~~~~~~~
+   (   CUEVAS DEL   )                  (  3  )                         ( DESIERTO DEL CAOS)
+   (      CAOS      )                     |                         \__________________/
+   \________________/                     |
+                                          |
+                                          v
+
+                                    ~ ~ ~ ~ ~ ~ ~
+                                   ~~  (¥)  ~~~ ~
+                                  ~~~~~ ~~~ (¥) ~~
+                                  (   PANTANO    )
+                                   ~~ (¥) ~~~~~ ~~
+                                    ~ ~ ~ ~ ~ ~ ~
+        """
+        print (mapa_juego)
+
+def mapa_insano(self): #Muestra el mapa cuando el jugador está entre el nivel 17 y 20
         
+        mapa_juego = r"""
+                                   ,v,  /\  ,v,
+                                  /|||\/||\/|||\
+                                  (  PRADERAS  )
+                                  `''''''''''''`
+                                        ^
+                                        |
+                                      ( 1 )
+                                        |
+                                        |
+            /\  /\  /\                  |                  ~ ~ ~ ~ ~ ~ ~
+           /  \/  \/  \                 |                 ~~  (¥)  ~~~ ~
+        | /!   ()   !\ |                |                ~~~~~ ~~~ (¥) ~~
+        (  XARKATHOR   ) <== ( 5 )== [<(°V°)>] === ( 3 ) ==> (  PANTANO   )
+        | \!   ||   !/ |              /   \              ~~ (¥) ~~~~~ ~~
+           \  /\  /\  /              /     \              ~ ~ ~ ~ ~ ~ ~
+            \/  \/  \/              /       \
+                                   /         \
+                                 ( 4 )     ( 2 )
+                                 /             \
+                                v               v
+                     /^\  /\/\                   _  _   _
+                    /   \/    \                 | || | | |   ~ ~ ~
+                 /  /   ()  \  \                | || |_| |  ~~~~~~~
+                (  CUEVAS DEL   )              (  DESIERTO DEL   )
+                (     CAOS      )              (      CAOS       )
+                \_______________/              \_________________/
+        """
+        print(mapa_juego)

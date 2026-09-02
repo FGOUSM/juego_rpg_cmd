@@ -1,19 +1,18 @@
 # Se importan librerias, funciones o metodos a utilizar
-from Jugador import Jugador
 import random as r
 
-
 class Enemigo: #Inicialización del constructor de Enemigo 
-    def __init__(self, nombre = "", vida=0, fuerza =0, resistencia =0, experiencia = 0 , nivel = 0, habilidades = {}, dinero = 0):
+    
+    
+    def __init__(self, nombre = "", vida=0, fuerza =0, resistencia =0, experiencia = 0, dinero = 0):
       self.nombre = nombre
       self.vida = vida
       self.fuerza = fuerza
       self.resistencia = resistencia
       self.experiencia = experiencia
-      self.habilidades = habilidades
       self.dinero = dinero
 
-    def asignacion_por_nivel(self, jugador : Jugador): #Se construye el enemigo en base al nivel del jugador
+    def asignacion_por_nivel(self,jugador): #Se construye el enemigo en base al nivel del jugador
 
             #Manejo de spawn con sistema de probabilidades
             nombres_posibles = ["Slime de pradera","Lobo Salvaje", "Jabalí Salvaje", "Espantapájaros Maldito", "Duende Asaltante"]
@@ -53,6 +52,18 @@ class Enemigo: #Inicialización del constructor de Enemigo
                 self.resistencia = 10+(2*jugador.nivel)
                 self.experiencia =r.randint(3,5)+(2*jugador.nivel)
                 self.dinero = r.randint(0)+(2*jugador.nivel)
+
+    def estadisticas(self): #Muestra las estadisticas del jugador en pantalla
+
+        print("MENU DE ESTADISTICAS\n")
+
+        print(f"NOMBRE:        {self.nombre}")
+        print(f"VIDA:          {self.vida}")
+        print(f"FUERZA:        {self.fuerza}")
+        print(f"RESISTENCIA:   {self.resistencia}")
+        print(f"EXPERIENCIA:   {self.experiencia}")
+        print(f"DINERO:        {self.dinero}")
+
                   
-    def ataque(self,jugador: Jugador): #Función de ataque, le hará daño al Jugador
+    def ataque(self,jugador): #Función de ataque, le hará daño al Jugador
         return (self.fuerza) - (self.fuerza*(jugador.resistencia/100))
