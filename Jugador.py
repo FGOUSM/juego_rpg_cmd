@@ -1,8 +1,17 @@
 
+def xp_para_siguiente_nivel(nivel: int):
+    if nivel >= 50:
+        return 0  # Tope alcanzado
+    return int(12 * nivel + 1.8 * (nivel ** 2))
 
 class Jugador: #Se construye la clase del juegador con atributos básicos, con mejoras previstas para más adelante
 
-    def __init__(self, nombre = "jugador", vida=100, fuerza = 5, resistencia = 10, experiencia = 0 , nivel = 0, habilidades = {}, dinero = 0, inventario = []):
+    def __init__(self, nombre = "jugador", vida=100, fuerza = 5, resistencia = 10, experiencia = 0 , nivel = 1, dinero = 0, 
+        inventario = {
+                        "armas": [],
+                        "armaduras": [],
+                        "pociones": [],
+                        }):
         self.nombre = nombre
         self.vida = vida
         self.fuerza = fuerza
@@ -43,6 +52,7 @@ class Jugador: #Se construye la clase del juegador con atributos básicos, con m
         print(f"NIVEL:         {self.nivel}         \t\t\t  DINERO:          {enemigo.dinero}")
         print(f"DINERO:        {self.dinero}")
         print(f"INVENTARIO:    {self.inventario}")
+        print(f"EXPERIENCIA PARA SIGUIENTE NIVEL {xp_para_siguiente_nivel(self.nivel)}")
 
     def guardadoJugador(self): #Guarda los datos del jugador 
 
@@ -65,7 +75,7 @@ class Jugador: #Se construye la clase del juegador con atributos básicos, con m
             with open("./datos/guardado.csv", mode="w", newline="", encoding="utf-8") as f:
                 escribir = csv.writer(f, delimiter=";")
                         
-                '''Debido a que el modo escritura "W" siempre sobreescribira el archivo incontables veces, de volverá a integrar el
+                '''Debido a que el modo escritura "W" siempre sobreescribira el archivo incontables veces, se volverá a integrar el
                 encabezado en cada guardado del archivo por motivos lógicos'''       
 
                 escribir.writerow(encabezados_guardado)
@@ -131,9 +141,15 @@ class Jugador: #Se construye la clase del juegador con atributos básicos, con m
         return (self.fuerza) - (self.fuerza*(enemigo.resistencia/100))
         
 
-    def usar_inventario(self):
-        pass
-        
+    def usar_inventario(self):    
+        for i in self.inventario:
+            print(f"{i}:",self.inventario[i])
+    
+    def xp_para_siguiente_nivel(self):
+        if self.nivel >= 50:
+            return 0  # Tope alcanzado
+        return int(12 * self.nivel + 1.8 * (self.nivel ** 2))
+            
 
     
         

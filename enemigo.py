@@ -39,19 +39,19 @@ class Enemigo: #Inicialización del constructor de Enemigo
                 self.fuerza = r.randint(5,10)+(2*jugador.nivel)
                 self.resistencia = 5+(2*jugador.nivel)
                 self.experiencia =r.randint(3,5)+(2*jugador.nivel)
-                self.dinero = r.randint(1,5)+(2*jugador.nivel)
+                self.dinero = r.randint(7,13)+(2*jugador.nivel)
             elif self.nombre == "Espantapájaros Maldito":
                 self.vida = r.randint(33,43)+(2*jugador.nivel)
                 self.fuerza = r.randint(5,10)+(2*jugador.nivel)
                 self.resistencia = 6+(2*jugador.nivel)
                 self.experiencia =r.randint(3,5)+(2*jugador.nivel)
-                self.dinero = r.randint(1,5)+(2*jugador.nivel)
+                self.dinero = r.randint(15,20)+(2*jugador.nivel)
             elif self.nombre == "Duende Asaltante":
                 self.vida = r.randint(44,59)+(2*jugador.nivel)
                 self.fuerza = r.randint(20,35)+(2*jugador.nivel)
                 self.resistencia = 10+(2*jugador.nivel)
                 self.experiencia =r.randint(3,5)+(2*jugador.nivel)
-                self.dinero = r.randint(0)+(2*jugador.nivel)
+                self.dinero = r.randint(25,30)+(2*jugador.nivel)
 
     def estadisticas(self): #Muestra las estadisticas del jugador en pantalla
 
